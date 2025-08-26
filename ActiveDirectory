@@ -1,0 +1,65 @@
+Physical AD Components
+
+  Domain Controller
+    A server with the AD DS Server role installed that has specifically been promoted to a domain controller
+      host a copy of the AD DS directory store
+      provide authentication and authorization services
+      replicate updates to other domain controllers in the domain and forest
+      allow admiinistrative access to manage user accounts and network resources
+
+  AD DS Data Store
+    contains the database files and processes that store and manage directory information for users, services, and applications
+      consists of the Ntds.dit file
+      is stored by default in the %SystemRoot%\NTDS folder on all domain controllers
+      is accessible only through the domain controller processes and protocols
+
+Logical AD Components
+
+  AD DS Schema
+    defines every type of object that can be stored in the directory
+    renforces rules regarding object creation and configuration
+
+  Domains
+    used to group and manage objects in an organization
+      administrative boundary for applying policies to groups of objects
+      replication boundary for replicating data between domain controllers
+      authentication and authorization boundary that provides a way to limit the scope of access to resources
+
+  Trees
+    hierarchy of domains in an AD DS
+      all domains in the tree:
+        share a contiguous namespace with the parent domain
+        can have additional child domains
+        by default create a two-way transitive trust with other domains
+          parent: contoso.com
+          child: emea.contoso.com
+
+  Forests
+    a collection of one or more domain tress
+      share a common schema
+      share a common configuration partition
+      share a common global catalog to enable searching
+      enable trusts between all domains in the forest
+      share the enterprise admins and schema admins groups
+
+  Organizational Units (Ous)
+    active directory containers that contain users, groups, computers, and other OUs
+      represent your organizational hierarchy
+
+  Trusts
+    provide a mechanism for users to gain access to resources in another domain
+      directional:
+        the trust direction flows from trusting domain to the trusted domain
+      transitive
+        the trust relationship is exteneded beyond a two-domain trust to include other trusted domains
+      all domains in a forest trust all other domains in the forest
+      trusts can extend outside the forest
+
+  Objects
+    user - enables network resource access for a user
+    InetOrgPerson - similar to a user account, used for compatibility with other directory services
+    Contacts - used primarily to assign e-mail addresses to external users, does not enable network access
+    Groups - used to simplify the administration of access control
+    Computers - enables authentication and auditing of ocmputer access to resources
+    Printers - used to simplify the process of locating and connecting to printers
+    Shared Folders - enables users to search for shared folders based on properties
