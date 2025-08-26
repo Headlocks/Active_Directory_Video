@@ -18,6 +18,12 @@ LLMNR Poisoning (link local multicast name resolution)
     hashcat -m 5600 hashes.txt rockyou.txt (--force does cpu cracking) (always do cracking on baremetal not VM)
     windows: hashcat64.exe -m 5600 hashes.txt rockyou.txt -O (-O means optimized making it go faster)
 
+Defend LLMNR Poisoning
+  disable LLMNR and NBT-NS
+  if unable to do this (require Network Access Control, Require strong passwords >14 character in length and be complex)
+
+
+
 
 
 
