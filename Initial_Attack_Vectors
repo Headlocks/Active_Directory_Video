@@ -27,6 +27,8 @@ SMB Relay
   relay hashes to specific machines and potentiallygain access
     SMB signing must be disabled on the target
     Relayed user credentials must be admin on machine
+ 
+ install impacket
 
   step 1: run responder
     gedit Responder.conf 
